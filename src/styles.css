@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand oklch palette */
+  --color-forest: oklch(0.354 0.088 156.5);        /* #064B2E */
+  --color-deep-green: oklch(0.289 0.072 157.8);    /* #033820 */
+  --color-golden: oklch(0.768 0.129 86.2);         /* #D6AC45 */
+  --color-golden-dark: oklch(0.678 0.122 83.4);    /* deeper accessible gold hover */
+  --color-cream: oklch(0.985 0.019 91.5);          /* #FFF9EB */
+  --color-cream-soft: oklch(0.962 0.024 90.2);     /* warm layered cream */
+  --color-white: oklch(1 0 0);                     /* #FFFFFF */
+  --color-ink: oklch(0.301 0.015 88.5);            /* #302D24 */
+  --color-ink-muted: oklch(0.468 0.022 92.0);      /* warm muted brown-green */
+  --color-border-soft: oklch(0.892 0.024 102.5);   /* soft organic border */
+
+  /* Semantic tokens (shadcn/ui compatible) */
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-forest);
+  --color-primary-foreground: var(--color-cream);
+  --color-secondary: var(--color-cream-soft);
+  --color-secondary-foreground: var(--color-forest);
+  --color-muted: var(--color-cream-soft);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-accent: var(--color-golden);
+  --color-accent-foreground: var(--color-deep-green);
+  --color-destructive: oklch(0.55 0.18 28);
+  --color-destructive-foreground: var(--color-white);
+  --color-border: var(--color-border-soft);
+  --color-input: var(--color-border-soft);
+  --color-ring: var(--color-forest);
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--color-golden) 35%, transparent);
+    color: var(--color-deep-green);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-golden);
+    outline-offset: 2px;
+  }
+}
+
+/* Soft green botanical shadows */
+.shadow-botanical {
+  box-shadow:
+    0 2px 10px -4px color-mix(in oklch, var(--color-forest) 8%, transparent),
+    0 18px 42px -18px color-mix(in oklch, var(--color-forest) 16%, transparent);
+}
+
+.shadow-botanical-lg {
+  box-shadow:
+    0 6px 20px -8px color-mix(in oklch, var(--color-forest) 12%, transparent),
+    0 26px 60px -22px color-mix(in oklch, var(--color-forest) 24%, transparent);
+}
+
+/* Gentle scroll-in animation with full reduced-motion safety */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card hover lift */
+.card-lift {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 24px -10px color-mix(in oklch, var(--color-forest) 14%, transparent),
+    0 28px 56px -22px color-mix(in oklch, var(--color-forest) 24%, transparent);
+  border-color: color-mix(in oklch, var(--color-golden) 55%, var(--color-border-soft));
+}
+
+@keyframes gentle-bounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.55;
+  }
+}
+
+.scroll-indicator-pulse {
+  animation: gentle-bounce 2.2s ease-in-out infinite;
+}
+
+/* Subtle paper grain backdrop for editorial cream sections */
+.surface-editorial {
+  background-image:
+    radial-gradient(
+      circle at 12% 18%,
+      color-mix(in oklch, var(--color-golden) 9%, transparent) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 82%,
+      color-mix(in oklch, var(--color-forest) 6%, transparent) 0%,
+      transparent 46%
+    );
+}
+
+.surface-deep-botanical {
+  background:
+    radial-gradient(
+      ellipse at 18% 0%,
+      color-mix(in oklch, var(--color-golden) 14%, transparent) 0%,
+      transparent 52%
+    ),
+    linear-gradient(160deg, var(--color-forest) 0%, var(--color-deep-green) 100%);
+}
+
+/* Signature emerald gradient band with warm upper-right olive-gold atmospheric glow */
+.surface-order-band {
+  background:
+    radial-gradient(
+      ellipse 44% 58% at 86% 6%,
+      color-mix(in oklch, var(--color-golden) 24%, transparent) 0%,
+      color-mix(in oklch, var(--color-golden) 8%, transparent) 44%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 14% 92%,
+      oklch(0.38 0.088 156 / 0.35) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      115deg,
+      oklch(0.335 0.086 156.8) 0%,
+      oklch(0.305 0.078 157.5) 48%,
+      oklch(0.278 0.068 158.2) 100%
+    );
+}
+
+.surface-footer {
+  background: linear-gradient(
+    180deg,
+    oklch(0.268 0.066 158.2) 0%,
+    oklch(0.238 0.058 158.8) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .card-lift,
+  .card-lift:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+  .scroll-indicator-pulse {
+    animation: none !important;
+  }
+}
